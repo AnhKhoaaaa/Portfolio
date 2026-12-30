@@ -127,13 +127,14 @@ function ColorLab({ lang }: { lang: Lang }) {
     <>
       <p>{t.colorHelp}</p>
       <div className="compare">
-        <div>
+        <div className="color-example">
           <div
             className="eight"
             style={{ color: blue ? "#90c3ff" : "#ff9977" }}
           >
             8
           </div>
+          <p className="credit">{t.exampleDigit}</p>
           <button
             className="link"
             onClick={() => {
@@ -144,9 +145,11 @@ function ColorLab({ lang }: { lang: Lang }) {
             {t.dye} ⇄
           </button>
         </div>
-        <div>
-          {t.flip}
-          <output aria-live="polite">{number(rate, lang)}%</output>
+        <div className="color-results">
+          <p>{t.flip}</p>
+          <output aria-label={t.flip} aria-live="polite">
+            {number(rate, lang)}%
+          </output>
           <div className="bars" aria-hidden="true">
             {results.flip.map(([, n], i) => (
               <i
@@ -156,23 +159,24 @@ function ColorLab({ lang }: { lang: Lang }) {
               />
             ))}
           </div>
+          <label>
+            {t.training}{" "}
+            <span className="correlation-value">p = {number(p, lang)}</span>
+            <input
+              type="range"
+              min="0"
+              max={results.flip.length - 1}
+              value={index}
+              aria-valuetext={number(p, lang)}
+              onChange={(e) => {
+                const i = Number(e.target.value);
+                trace.dye = i * 2 + Number(blue);
+                pick(i);
+              }}
+            />
+          </label>
         </div>
       </div>
-      <label>
-        {t.training} · p = {number(p, lang)}
-        <input
-          type="range"
-          min="0"
-          max={results.flip.length - 1}
-          value={index}
-          aria-valuetext={number(p, lang)}
-          onChange={(e) => {
-            const i = Number(e.target.value);
-            trace.dye = i * 2 + Number(blue);
-            pick(i);
-          }}
-        />
-      </label>
       <p className="credit">ERM CNN · Colored MNIST — {t.flipHelp}</p>
     </>
   );

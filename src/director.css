@@ -38,6 +38,30 @@
   width: 19px;
   height: 19px;
 }
+.reader-mobile {
+  display: none;
+}
+.research-finding {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: fit-content;
+  max-width: 46ch;
+  margin-top: 18px;
+  color: var(--blue);
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.research-finding svg {
+  align-self: start;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+}
 .art {
   transition:
     translate 0.65s ease-out,
@@ -257,11 +281,30 @@ button:disabled {
   margin-block: 22px;
   gap: 12px;
 }
-.compare > div:first-child {
+.color-example {
   text-align: center;
 }
+.color-example .credit {
+  margin-top: 8px;
+}
+.color-results {
+  min-width: 0;
+  padding-inline-start: clamp(12px, 2.5vw, 26px);
+  border-inline-start: 1px solid var(--line);
+}
+.color-results label {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.correlation-value {
+  display: block;
+  margin-top: 3px;
+  color: var(--blue);
+}
 .eight {
-  font: 128px/0.88 var(--serif);
+  font: clamp(82px, 19vw, 128px)/0.88 var(--serif);
   transition: color 0.35s;
 }
 .compare output {
@@ -288,7 +331,13 @@ button:disabled {
   accent-color: var(--rose);
   cursor: pointer;
   min-height: 32px;
-  margin: 0 0 12px;
+  margin: 0;
+}
+.color-results input {
+  margin-top: 6px;
+}
+.color-results input:focus-visible {
+  outline-offset: 2px;
 }
 .credit,
 .print-view p {
@@ -367,12 +416,35 @@ button:disabled {
   transform: none;
 }
 @media (max-width: 1100px) {
-  .reader span {
+  .reader-desktop span {
     display: none;
   }
-  .reader {
+  .reader-desktop {
     justify-content: center;
     min-width: 36px;
+  }
+}
+@media (max-width: 820px) {
+  .reader-desktop {
+    display: none;
+  }
+  .reader-mobile {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 0;
+    border-top: 1px solid var(--line);
+  }
+  .reader-state {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .reader-mobile[aria-pressed="true"] .reader-state {
+    color: var(--rose);
+  }
+  .research-finding {
+    margin-top: 12px;
   }
 }
 @media (max-width: 900px) {
@@ -400,9 +472,6 @@ button:disabled {
   }
 }
 @media (max-width: 560px) {
-  .reader {
-    min-width: 30px;
-  }
   header {
     padding-inline: 4vw;
   }
@@ -438,8 +507,8 @@ button:disabled {
     gap: 0;
   }
   .menu.control {
-    width: 37px;
-    height: 37px;
+    width: 44px;
+    height: 44px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

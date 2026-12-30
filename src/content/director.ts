@@ -24,12 +24,21 @@ type Copy = {
   restart: string;
   print: string;
   intro: string;
+  readerOn: string;
+  readerOff: string;
+  researchFinding: string;
+  exampleDigit: string;
 };
 export const director: Record<Lang, Copy> = {
   en: {
     reader: "Reader",
     explore: "Explore",
     intro: "Reading mode",
+    readerOn: "On",
+    readerOff: "Off",
+    researchFinding:
+      "In 100 TSP instances, ranking by distance gave shorter tours than GCN after 2-opt.",
+    exampleDigit: "Illustrative digit",
     notes: {
       nco: [
         "How does 2-opt work?",
@@ -63,10 +72,10 @@ export const director: Record<Lang, Copy> = {
     length: "Tour length",
     after: "After 2-opt",
     colorHelp:
-      "Change the ink, keeping the shape fixed. Compare the five training conditions from my Colored MNIST study.",
-    flip: "Predictions that changed",
+      "Change the digit’s color, then compare the results from five training conditions.",
+    flip: "Test-set prediction flip rate",
     flipHelp:
-      "The flip rate measures how often a color swap changed the prediction across the test set. The digit above is illustrative. No model runs here.",
+      "Share of predictions that changed when digit colors were swapped in the test set.",
     dye: "Swap ink",
     training: "Training correlation",
     discover: "Follow the last thread",
@@ -81,6 +90,11 @@ export const director: Record<Lang, Copy> = {
     reader: "Đọc",
     explore: "Khám phá",
     intro: "Chế độ đọc",
+    readerOn: "Bật",
+    readerOff: "Tắt",
+    researchFinding:
+      "Trên 100 bài toán TSP, xếp hạng cạnh theo khoảng cách cho đường đi ngắn hơn GCN sau 2-opt.",
+    exampleDigit: "Chữ số minh họa",
     notes: {
       nco: [
         "2-opt hoạt động thế nào?",
@@ -114,10 +128,9 @@ export const director: Record<Lang, Copy> = {
     length: "Độ dài đường đi",
     after: "Sau 2-opt",
     colorHelp:
-      "Đổi màu mực, giữ nguyên hình dạng. So sánh năm điều kiện huấn luyện trong thí nghiệm Colored MNIST của mình.",
-    flip: "Tỷ lệ đổi dự đoán",
-    flipHelp:
-      "Tỷ lệ này cho biết bao nhiêu dự đoán trên tập kiểm tra thay đổi khi đổi màu. Chữ số trên chỉ để minh họa. Không có mô hình chạy trực tiếp ở đây.",
+      "Thử đổi màu chữ số rồi so sánh kết quả ở năm điều kiện huấn luyện.",
+    flip: "Tỷ lệ đổi dự đoán trên tập kiểm tra",
+    flipHelp: "Tỷ lệ dự đoán thay đổi khi đảo màu chữ số trên tập kiểm tra.",
     dye: "Đổi màu mực",
     training: "Tương quan khi huấn luyện",
     discover: "Theo nét chỉ cuối cùng",

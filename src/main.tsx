@@ -51,6 +51,7 @@ function Header({
   const ref = useRef<HTMLElement>(null),
     button = useRef<HTMLButtonElement>(null);
   const t = content[lang];
+  const modes = director[lang];
   useEffect(() => {
     if (!open) return;
     function outside(e: Event) {
@@ -99,12 +100,22 @@ function Header({
         <a href="#research">{t.research}</a>
         <a href="#fieldmate">FieldMate</a>
         <a href="#sciread">SciRead</a>
+        <button
+          className="reader reader-mobile"
+          aria-pressed={reader}
+          onClick={toggle}
+        >
+          {modes.intro}
+          <span className="reader-state" aria-hidden="true">
+            {reader ? modes.readerOn : modes.readerOff}
+          </span>
+        </button>
       </nav>
       <div className="tools">
         <button
-          className="reader"
-          aria-label={director[lang].intro}
-          title={director[lang].intro}
+          className="reader reader-desktop"
+          aria-label={modes.intro}
+          title={modes.intro}
           aria-pressed={reader}
           onClick={() => {
             setOpen(false);
@@ -121,7 +132,7 @@ function Header({
               <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
             )}
           </svg>
-          <span>{reader ? director[lang].explore : director[lang].reader}</span>
+          <span>{reader ? modes.explore : modes.reader}</span>
         </button>
         <div className="lang" role="group" aria-label={t.language}>
           {(["en", "vi"] as const).map((code) => (
@@ -173,6 +184,10 @@ function Hero({ lang }: { lang: Lang }) {
         <a className="primary" href="#research">
           {t.explore}
           <Arrow angle={90} />
+        </a>
+        <a className="research-finding" href="#nco">
+          <span>{director[lang].researchFinding}</span>
+          <Arrow angle={-45} />
         </a>
       </div>
       <Curve mode={mode} label={t.curves[mode]} />
