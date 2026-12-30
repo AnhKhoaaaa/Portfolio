@@ -1,0 +1,365 @@
+html:has(.still) {
+  scroll-behavior: auto;
+}
+.heroLinks {
+  display: flex;
+  gap: 3vw;
+  position: absolute;
+  bottom: 4svh;
+  justify-content: center;
+  align-items: center;
+}
+.heroLinks .scroll {
+  position: static;
+  gap: 8px;
+}
+.heroLinks a + a {
+  color: var(--rust);
+}
+.title .seeking {
+  font:
+    clamp(17px, 1.48vw, 26px)/1.32 Flight,
+    serif;
+  color: var(--rust);
+  max-width: 32em;
+  margin: 1em auto 0;
+  letter-spacing: -0.025em;
+}
+main {
+  --pane: calc(100svh - var(--head));
+  --landing: 0;
+  --fade: 1;
+}
+#crossing {
+  position: absolute;
+  top: 151svh;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.process {
+  height: calc(var(--pane) + 312svh);
+  background: none;
+  scroll-margin-top: 0;
+  margin-bottom: calc(-1 * var(--pane));
+}
+.fixed {
+  height: var(--pane);
+  isolation: isolate;
+  overflow: clip;
+  z-index: 1;
+}
+.fixed:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #ffe6c4;
+  opacity: calc(1 - var(--open, 0));
+}
+.valley {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: var(--canvasFade, 1);
+}
+.fixed :is(.progressline, .cap, .spread, .tabs) {
+  opacity: var(--fade);
+}
+.fixed .cap {
+  padding: 6px 0;
+}
+.fixed .cap button {
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+}
+.fixed .tabs {
+  padding-bottom: 1px;
+}
+.leaves {
+  display: grid;
+  align-items: center;
+}
+.leaves > * {
+  grid-area: 1/1;
+  min-width: 0;
+}
+.leaves [aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+main:not(.still) .leaves > * {
+  transition:
+    opacity 155ms ease-out,
+    transform 260ms cubic-bezier(0.22, 0.78, 0.22, 1),
+    visibility 0s;
+}
+main:not(.still) .leaves [aria-hidden="true"] {
+  opacity: 0;
+  transform: translateY(var(--enter, 0));
+  transition:
+    opacity 105ms ease-in,
+    visibility 0s 105ms;
+}
+main:not(.still) .leaves [aria-hidden="false"] {
+  transition-delay: 70ms, 35ms, 0s;
+}
+.thinking {
+  animation: none;
+}
+.flight {
+  width: 100%;
+  height: auto;
+}
+.crossTitle {
+  position: absolute;
+  top: 8%;
+  width: 94%;
+  left: 3%;
+  text-align: center;
+  font:
+    clamp(36px, min(5.6vw, 8svh), 118px)/1.1 Flight,
+    serif;
+  letter-spacing: -0.06em;
+  opacity: var(--line, 0);
+  transform: translateY(var(--rise, 0));
+  pointer-events: none;
+  text-wrap: balance;
+}
+.crossTitle em {
+  color: var(--rust);
+}
+#research {
+  position: relative;
+  padding-top: 0;
+  pointer-events: none;
+}
+.fixed[data-covered] {
+  pointer-events: none;
+}
+.arrival .chart {
+  opacity: var(--graph, 0);
+}
+.lab .legend {
+  display: block;
+  min-height: 1.65em;
+}
+.arrival {
+  opacity: var(--landing);
+  transform: translateY(var(--align, 0px));
+  padding-top: 3svh;
+}
+.arrival:not([data-covered]),
+.findings {
+  pointer-events: auto;
+}
+.arrival .researchHead {
+  grid-template-columns: 0.9fr 1.14fr;
+  gap: 5vw;
+  margin: clamp(28px, 5svh, 70px) 0;
+}
+.arrival h2 {
+  font-size: clamp(42px, min(5.35vw, 8.2svh), 104px);
+}
+.arrival h3 {
+  font-size: clamp(24px, 2.1vw, 42px);
+  letter-spacing: -0.035em;
+}
+.arrival .essay p {
+  font-size: clamp(16px, 1.23vw, 23px);
+  margin-top: 0.76em;
+}
+.arrival .essay small {
+  margin: 1.2em 0 0.75em;
+  color: var(--rust);
+}
+.arrival .essay p:first-of-type {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.1em;
+}
+.lab {
+  padding: clamp(16px, 1.6vw, 32px);
+}
+.lab .hint {
+  margin-top: 0.8em;
+  font-size: 14px;
+  min-height: 3.2em;
+}
+.lab .cap {
+  padding-bottom: 10px;
+}
+.lab .actions {
+  gap: 6px;
+  margin-top: 8px;
+}
+.lab .actions button {
+  font-size: 15px;
+  padding: 7px 10px;
+}
+.chart button::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.chart .cutting {
+  stroke: #562f00;
+  stroke-width: 1.75;
+  stroke-dasharray: 5 3;
+}
+@media (max-width: 970px) {
+  .arrival .researchHead {
+    gap: 3vw;
+    grid-template-columns: 0.8fr 1fr;
+  }
+  .lab .actions button {
+    font-size: 14px;
+    padding: 6px;
+  }
+  .title .seeking {
+    max-width: 24em;
+  }
+}
+@media (max-width: 760px) {
+  .heroLinks {
+    bottom: 2svh;
+    gap: 5vw;
+  }
+  .heroLinks .scroll {
+    font-size: clamp(10px, 2.86vw, 14px);
+    letter-spacing: 0;
+    gap: 0;
+  }
+  .roles {
+    font-size: clamp(11px, 3.25vw, 15px);
+  }
+  .title .seeking {
+    max-width: 82%;
+  }
+  .thinking small,
+  figcaption,
+  .fixed .cap,
+  .arrival small {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .fixed .tabs button {
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+  .fixed .cap {
+    padding: 0;
+  }
+  .spread {
+    gap: 1svh;
+  }
+  .crossTitle {
+    top: 15%;
+    font-size: clamp(30px, 9.8vw, 58px);
+  }
+  .crossTitle em {
+    display: block;
+  }
+  .arrival {
+    padding-top: 14px;
+  }
+  .arrival .researchHead {
+    grid-template-columns: 1fr;
+    margin: 22px 0 36px;
+    gap: 20px;
+  }
+  .arrival .essay {
+    display: contents;
+  }
+  .arrival .essay h2 {
+    font-size: clamp(34px, 9.7vw, 56px);
+  }
+  .arrival .essay p,
+  .arrival .essay small {
+    margin: 0;
+  }
+  .arrival .essay p:first-of-type {
+    border: none;
+    padding-bottom: 0;
+  }
+  .arrival .lab {
+    grid-row: 3;
+    margin-bottom: 6px;
+  }
+  .lab .actions button {
+    flex: auto;
+  }
+  .lab .cap,
+  .lab .results {
+    font-size: 13px;
+  }
+  .lab .chart button {
+    width: 30px;
+    font-size: 13px;
+  }
+  .arrival .essay small:first-of-type {
+    margin-bottom: -14px;
+  }
+  .arrival .essay h3 {
+    margin-bottom: -8px;
+  }
+}
+@media (max-height: 660px) {
+  .heroLinks {
+    bottom: 4px;
+  }
+  .title .seeking {
+    margin-top: 0.45em;
+  }
+  .title p {
+    margin-top: 0.55em;
+  }
+  .fixed .tabs button {
+    padding-block: 1px;
+  }
+  .crossTitle {
+    top: 6%;
+  }
+  .fixed .spread {
+    gap: 6px;
+  }
+  .fixed .thinking small,
+  .fixed figcaption {
+    font-size: 12px;
+    margin: 4px 0;
+  }
+  .arrival {
+    padding-top: 8px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .arrival .researchHead {
+    grid-template-columns: 1fr 1fr;
+  }
+  .arrival .essay {
+    display: block;
+  }
+  .arrival .lab {
+    grid-row: auto;
+  }
+  .crossTitle {
+    font-size: 7svh;
+  }
+  .crossTitle em {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process {
+    height: calc(var(--pane) + 165svh);
+  }
+  #crossing {
+    top: 81svh;
+  }
+}

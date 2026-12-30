@@ -1,0 +1,283 @@
+.productStory {
+  --gutter: max(var(--pad), calc((100vw - 1480px) / 2));
+  font-size: clamp(17px, 1.4vw, 22px);
+}
+.productStory a {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.fieldCover {
+  background: linear-gradient(var(--bg), #ffe6c4);
+  padding: clamp(34px, 6vw, 108px) var(--gutter) 0;
+}
+.fieldIntro,
+.decision {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 6vw;
+  align-items: center;
+}
+.fieldIntro h1 {
+  font-size: min(11.4vw, 192px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.fieldIntro p,
+.decision p {
+  margin: 0 0 0.8em;
+}
+.fieldIntro > div:first-child p {
+  font: clamp(12px, 1.1vw, 18px) Mono;
+  color: var(--rust);
+  margin: 1.2em 0 0;
+}
+.fieldIntro > div + div p:first-child {
+  font: clamp(28px, 3.05vw, 54px)/1.08 Flight;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.45em;
+}
+.fieldIntro a,
+.teamStory a {
+  color: var(--rust);
+}
+.fieldCover .panorama {
+  margin-top: clamp(22px, 3.3vw, 70px);
+}
+.fieldCover .logos {
+  top: 2%;
+}
+.productStory h2 {
+  font-size: clamp(42px, 5.9vw, 100px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+.decision,
+.season,
+.teamStory {
+  padding: clamp(50px, 7vw, 124px) var(--gutter);
+}
+.decision {
+  background: var(--ink);
+  color: var(--bg);
+  grid-template-columns: 1fr 1.2fr;
+}
+.decision h2 {
+  color: var(--peach);
+  max-width: 12em;
+}
+.season {
+  background: #ffe6c4;
+}
+.season > p {
+  max-width: 62ch;
+  margin-bottom: 2em;
+}
+.productStory .planner {
+  font-size: clamp(16px, 1.25vw, 20px);
+}
+.productStory .planner h3 {
+  font-size: clamp(27px, 3vw, 52px);
+  letter-spacing: -0.035em;
+}
+.irrigation {
+  border-block: 1px solid var(--rule);
+  margin: 2rem 0 1rem;
+  padding: 2rem 0;
+}
+.irrigation h4 {
+  font: clamp(25px, 2.4vw, 40px) Flight;
+  margin: 0 0 1em;
+}
+.irrigation > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 13em 1fr 8em;
+  gap: 1em;
+  margin: 0.6em 0;
+}
+.irrigation b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.irrigation > div > div {
+  height: 0.65em;
+  background: #f9ddbe;
+}
+.irrigation i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+}
+.irrigation > div + div i {
+  background: var(--rust);
+}
+.irrigation p {
+  margin: 1.5em 0 0;
+}
+.productStory:not(.still) .irrigation i {
+  transition: transform 0.48s cubic-bezier(0.22, 0.75, 0.18, 1);
+}
+.still .score i,
+.still .ranking > div {
+  transition: none;
+}
+.teamStory .decision {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.teamStory h2 {
+  color: var(--rust);
+}
+.eventPhotos {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2vw;
+  margin: 4vw 0;
+}
+.eventPhotos figure {
+  margin: 0;
+  min-width: 0;
+}
+.eventPhotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.51;
+  object-fit: cover;
+}
+.eventPhotos figure:first-child img {
+  aspect-ratio: 0.755;
+}
+.eventPhotos figcaption {
+  font: 14px/1.5 Mono;
+  margin-top: 0.7em;
+  text-align: left;
+}
+.proofLinks,
+.productStory footer {
+  display: flex;
+  gap: 1em 2em;
+  flex-wrap: wrap;
+  padding-top: 1.5em;
+}
+.productStory footer {
+  padding: 1.6em var(--gutter);
+  background: var(--peach);
+  justify-content: space-between;
+}
+@media (max-width: 760px) {
+  .fieldIntro,
+  .decision {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .fieldIntro h1 {
+    font-size: 21vw;
+  }
+  .fieldIntro > div:first-child p {
+    margin-top: 0.65em;
+  }
+  .fieldIntro > div + div p {
+    margin-bottom: 0.35em;
+  }
+  .productStory .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .productStory .actions button {
+    font-size: 15px;
+    padding: 6px;
+  }
+  .productStory .planner {
+    padding: 22px 4vw;
+  }
+  .irrigation > div {
+    grid-template-columns: 1fr auto;
+    gap: 0.5em;
+  }
+  .irrigation > div > div {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .eventPhotos {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin: 28px 0;
+  }
+  .eventPhotos figure:first-child img {
+    aspect-ratio: 1.18;
+    object-position: 50% 42%;
+  }
+  .proofLinks,
+  .productStory footer {
+    gap: 0.3em 1em;
+  }
+  .caseHeader nav a {
+    font-size: clamp(12px, 3.3vw, 15px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .productStory:not(.still) .fieldIntro h1 {
+    animation: print-title 0.7s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  @keyframes print-title {
+    from {
+      opacity: 0.5;
+      transform: translateY(12px);
+    }
+  }
+}
+.openDemo {
+  color: var(--rust);
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.openDemo span {
+  font-size: 0.78em;
+}
+.demoPlayer {
+  width: min(94vw, 1040px, calc((100dvh - 140px) * 1.7778));
+  max-width: none;
+  max-height: 95dvh;
+  padding: 0;
+  border: none;
+  margin: auto;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.demoPlayer::backdrop {
+  background: rgba(34, 17, 0, 0.76);
+}
+html:has(.demoPlayer[open]) {
+  overflow: hidden;
+}
+.filmHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4em 1.15em;
+}
+.filmHead strong {
+  font: clamp(19px, 2.2vw, 30px) Flight;
+}
+.filmHead button {
+  min-width: 44px;
+}
+.demoPlayer iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+  background: #140c05;
+}
+.demoPlayer a {
+  margin: 0.25em 1.15em;
+  font-size: 0.9em;
+}

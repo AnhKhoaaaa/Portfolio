@@ -1,0 +1,230 @@
+#how {
+  height: 118svh;
+  background: linear-gradient(var(--bg), #ffe6c4 90%);
+}
+.delivery {
+  position: sticky;
+  top: var(--head);
+  height: var(--pane);
+  isolation: isolate;
+  overflow: clip;
+}
+.delivery:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--bg), #ffe6c4);
+  opacity: calc(1 - var(--fold));
+}
+.delivery canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.delivery div {
+  position: absolute;
+  top: 17%;
+  width: 100%;
+  text-align: center;
+  font: min(12vw, 18svh)/1.2 Flight;
+  letter-spacing: -0.06em;
+  transform: scale(var(--size));
+  color: var(--ink);
+}
+#to-contact {
+  background: #562f00;
+  height: calc(var(--pane) + 145svh);
+}
+.contact.farewell {
+  isolation: isolate;
+  background: transparent;
+}
+.farewell:before,
+.replyInk {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+  clip-path: circle(calc(91% * var(--disc, 0)) at 50% 58%);
+}
+.replyInk {
+  background: repeating-linear-gradient(
+    transparent 0 13px,
+    #9c390d44 13px 14px
+  );
+  opacity: calc(1 - var(--disc));
+  mask-image: radial-gradient(ellipse at 50% 66%, black, transparent 57%);
+}
+.farewell h2 .replyTitle {
+  transform: scale(var(--display));
+  color: var(--ink);
+  text-shadow:
+    0 0 2px var(--bg),
+    0 0 7px var(--bg);
+}
+.farewell h2 span:first-child {
+  color: var(--bg);
+  text-shadow: none;
+}
+.farewell .replyFront {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  clip-path: circle(calc(91% * var(--disc, 0)) at 50% 58%);
+  pointer-events: none;
+}
+.farewell .replyFront span {
+  position: absolute;
+  font: min(7.3vw, 10svh)/1 Flight;
+  letter-spacing: -0.061em;
+  color: var(--ink);
+  transform: scale(var(--display));
+  opacity: calc(1 - var(--title));
+  top: var(--ty);
+  translate: 0 -50%;
+}
+.planner {
+  overflow-anchor: none;
+}
+.planner .ranking > div {
+  transition: color 0.42s;
+  position: relative;
+}
+.planner .ranking strong {
+  font-variant-numeric: tabular-nums;
+}
+.planner > p[aria-live] {
+  min-height: 3em;
+}
+.planner .actions button {
+  transition:
+    color 0.22s,
+    background 0.22s;
+}
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3vw;
+  margin: 2svh 0 3svh;
+}
+.subjects button {
+  display: grid;
+  text-align: left;
+  justify-content: start;
+  align-content: start;
+  gap: 6px;
+  padding: 6px 0 15px;
+  border-bottom: 1px solid var(--rule);
+  transition: color 0.25s;
+}
+.subjects span {
+  font: clamp(22px, 2.1vw, 38px)/1.13 Flight;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.subjects small {
+  font-size: clamp(11px, 1vw, 15px);
+}
+.subjects button[aria-pressed="true"] {
+  color: var(--rust);
+  box-shadow: 0 2px var(--rust);
+}
+.subjects button:hover {
+  text-decoration: none;
+  color: var(--rust);
+}
+.researchLead h2 {
+  margin-top: 15px;
+}
+.researchLead p {
+  max-width: 74ch;
+}
+.mecFlow {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2em 0;
+  background: #ffe8c8;
+  padding: 2vw;
+  font: clamp(19px, 1.65vw, 32px) Flight;
+}
+.mecFlow span + span:before {
+  content: "→";
+  margin-right: 2vw;
+  color: var(--rust);
+}
+@media (max-width: 760px) {
+  .subjects {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .subjects button {
+    padding: 6px 0 10px;
+    gap: 1px;
+  }
+  .subjects span {
+    font-size: clamp(17px, 5.1vw, 24px);
+  }
+  .mecFlow {
+    flex-direction: column;
+    align-items: start;
+    padding: 18px;
+  }
+  .delivery div {
+    top: 28%;
+    font-size: 13vw;
+  }
+  .farewell .replyFront span {
+    font-size: 10vw;
+  }
+  .planner > p[aria-live] {
+    min-height: 4.5em;
+  }
+}
+@media (max-height: 560px), (prefers-reduced-motion: reduce) {
+  #to-contact {
+    height: auto;
+  }
+  #contact {
+    height: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #how {
+    height: 49svh;
+  }
+  .delivery {
+    height: 100%;
+    position: relative;
+    top: 0;
+  }
+}
+.farewell .replyFront span {
+  font-size: var(--labelSize);
+  line-height: var(--labelHeight);
+}
+.replyCaption {
+  position: absolute;
+  top: calc(var(--ty) + var(--labelHeight) * 0.9);
+  font: clamp(19px, 2.1vw, 34px) Flight;
+  color: var(--rust);
+  opacity: var(--caption);
+  pointer-events: none;
+}
+.replyFront {
+  pointer-events: none;
+}
+.delivery:before {
+  background: linear-gradient(var(--bg) 0%, #ffe6c4 100%);
+}
+@media (max-width: 760px) {
+  .planner > p[aria-live] {
+    min-height: 6em;
+  }
+}

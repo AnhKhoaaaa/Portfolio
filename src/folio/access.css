@@ -1,0 +1,164 @@
+html[data-keys],
+html:has(:focus-visible) {
+  scroll-behavior: auto;
+}
+[data-covered] {
+  pointer-events: none;
+}
+header nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+  min-height: 44px;
+  min-width: 44px;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 2px;
+  height: 2px;
+  background: var(--rust);
+  transform: scaleX(0);
+}
+nav a[aria-current] {
+  color: var(--rust);
+}
+nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has(.still)) nav a::after {
+    transition: transform 0.24s ease-out;
+  }
+}
+.prefs button,
+.fixed .cap button,
+.fixed .tabs button,
+.heroLinks a,
+.evidence,
+.planner button,
+.links a,
+.out a {
+  min-height: 44px;
+}
+.prefs button {
+  min-width: 44px;
+}
+:where(button, a, summary, input):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.chart button[aria-disabled="true"] {
+  cursor: default;
+}
+.chart button:focus-visible {
+  z-index: 2;
+  outline: 3px double var(--rust);
+  outline-offset: 3px;
+}
+#correlation {
+  min-height: 44px;
+}
+.findings small,
+.comparison small,
+.planner small,
+.subjects small,
+.arrival .essay small,
+.arrival .lab small,
+.arrival .cap,
+.lab .results {
+  font-size: clamp(13px, 1.05vw, 16px);
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+@media (max-width: 760px) and (orientation: portrait),
+  (max-width: 760px) and (min-height: 521px) {
+  .arrival .essay .evidence {
+    grid-row: 3;
+    justify-self: start;
+  }
+  .arrival .lab {
+    grid-row: 4;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --head: 90px;
+  }
+  header {
+    height: var(--head);
+    grid-template-rows: 44px 45px;
+  }
+  header nav {
+    gap: 2px;
+  }
+  header nav a {
+    font-size: clamp(12px, 3.35vw, 15px);
+  }
+  .subjects span {
+    font-size: clamp(19px, 5.4vw, 25px);
+    line-height: 1.15;
+  }
+  .subjects button {
+    gap: 4px;
+    padding-block: 10px;
+  }
+  .arrival .essay h2,
+  .researchLead h2 {
+    font-size: clamp(32px, 9vw, 48px);
+    text-wrap: balance;
+  }
+  .arrival .essay p,
+  .researchLead p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .findings small,
+  .comparison small,
+  .planner small {
+    font-size: 14px;
+  }
+  .fixed .tabs button,
+  .fixed .cap,
+  .heroLinks .scroll,
+  main figcaption {
+    font-size: 12px;
+    letter-spacing: normal;
+  }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .chart button::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 365px) {
+  header nav a {
+    flex: 1;
+  }
+  header nav a:last-child {
+    flex: 0 0 44px;
+  }
+}
+@media (max-width: 760px) {
+  .fixed .tabs {
+    align-items: stretch;
+  }
+  .fixed .tabs button {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    justify-content: start;
+    line-height: 1.25;
+  }
+  .fixed .tabs small {
+    font-size: 12px;
+  }
+}

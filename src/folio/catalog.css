@@ -1,0 +1,190 @@
+.caseHeader nav {
+  gap: clamp(12px, 2vw, 36px);
+}
+.collection,
+.entry {
+  padding-inline: var(--gutter);
+}
+.collection {
+  padding-top: clamp(40px, 6vw, 110px);
+}
+.albumTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5vw;
+}
+.albumTitle h1 {
+  font-size: min(12vw, 189px);
+  letter-spacing: -0.065em;
+}
+.albumTitle p {
+  max-width: 34em;
+  width: 43%;
+  margin: 0;
+  text-wrap: pretty;
+}
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1vw;
+  margin: clamp(26px, 4vw, 72px) 0;
+}
+.stamps img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.stamps a {
+  display: block;
+}
+.stamps a:is(:hover, :focus-visible) img {
+  transform: translateY(-6%) rotate(-3deg);
+}
+.productStory:not(.still) .stamps img {
+  transition: transform 0.36s cubic-bezier(0.2, 0.75, 0.22, 1);
+}
+.still .stamps a:is(:hover, :focus-visible) img {
+  transform: none;
+  outline: 2px solid var(--rust);
+}
+.albumRule {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 14px 0;
+  border-block: 1px solid var(--rule);
+  font: clamp(13px, 1vw, 16px)/1.4 Mono;
+  color: var(--rust);
+}
+.albumRule span + span {
+  white-space: nowrap;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 0.92fr 1.25fr;
+  gap: 7vw;
+  padding-block: clamp(50px, 6vw, 116px);
+  align-items: start;
+}
+.entry:nth-of-type(even) {
+  background: #ffe6c4;
+}
+.entryTitle {
+  position: sticky;
+  top: calc(var(--head) + 4vw);
+}
+.entryTitle p {
+  font: clamp(25px, 2.6vw, 44px)/1.13 Flight;
+  color: var(--rust);
+  margin: 0.65em 0 1em;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.entryLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+}
+.entryLinks a.solid {
+  text-decoration: none;
+}
+.entryCopy p {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.entryCopy h3 {
+  font: clamp(14px, 1vw, 18px)/1.5 Mono;
+  color: var(--rust);
+  margin: 1.3em 0 0.35em;
+  letter-spacing: 0;
+}
+.entryNext {
+  margin-top: 1.7em;
+  font-size: 0.91em;
+}
+.entry a:focus-visible {
+  outline-offset: 4px;
+}
+@media (max-width: 920px) {
+  .caseHeader nav {
+    gap: 10px;
+  }
+  .caseHeader .prefs {
+    gap: 7px;
+  }
+}
+@media (max-width: 760px) {
+  .caseHeader nav {
+    gap: 2px;
+  }
+  .caseHeader nav a {
+    font-size: clamp(12px, 3.2vw, 15px);
+    flex: initial;
+    min-width: 0;
+  }
+  .albumTitle,
+  .entry {
+    display: block;
+  }
+  .albumTitle h1 {
+    font-size: 19vw;
+  }
+  .albumTitle p {
+    margin-top: 1em;
+    width: auto;
+  }
+  .stamps {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5vw 0;
+  }
+  .stamps a {
+    grid-column: span 2;
+  }
+  .stamps a:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .entryTitle {
+    position: static;
+  }
+  .entryTitle p {
+    margin: 0.4em 0 0.7em;
+  }
+  .entryLinks {
+    margin-bottom: 1.65em;
+  }
+  .entry .entryTitle h2 {
+    font-size: clamp(44px, 11vw, 68px);
+  }
+  .albumRule {
+    font-size: 12px;
+  }
+}
+@media (max-height: 540px) {
+  .entryTitle {
+    position: static;
+  }
+}
+@media (max-width: 360px) {
+  .caseHeader {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: 2vw;
+  }
+  .caseHeader .brand {
+    font-size: 20px;
+  }
+  .caseHeader nav a {
+    letter-spacing: -0.025em;
+    min-width: 44px;
+  }
+}
+@media (max-width: 365px) {
+  .caseHeader nav a:last-child {
+    flex: 0 0 auto;
+  }
+}
+html:has(.productStory.still) {
+  scroll-behavior: auto;
+}
