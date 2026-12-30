@@ -95,7 +95,7 @@ export const content: Record<Lang, Content> = {
         title: "Learning to find a route",
         tag: "NCO / GNN-guided TSP Solver · Personal study",
         question:
-          "Can a graph neural network plan a shorter route than a simple rule that favors short edges?",
+          "Can a graph neural\u00a0network plan a shorter route than a simple rule that favors short edges?",
         body: "I compared two ways to rank edges across 100 traveling salesman problems with 20 stops each. I built tours from both rankings and used the same local search method, 2-opt, to refine them.",
         finding:
           "After 2-opt, the tours were on average **2.68%** longer than the LKH-3 reference with distance ranking and **3.06%** longer with a graph convolutional network (GCN). The simpler rule produced shorter routes in this test.",
@@ -203,7 +203,7 @@ export const content: Record<Lang, Content> = {
         title: "Học cách tìm đường",
         tag: "NCO / GNN-guided TSP Solver · Dự án cá nhân",
         question:
-          "Liệu mạng nơ-ron đồ thị có chọn đường tốt hơn quy tắc ưu tiên cạnh ngắn?",
+          "Liệu mạng nơ-ron đồ\u00a0thị có chọn đường tốt hơn quy\u00a0tắc ưu\u00a0tiên cạnh ngắn?",
         body: "Mình thử hai cách xếp hạng cạnh trên 100 bài toán, mỗi bài gồm 20 điểm. Sau khi tạo đường đi, mình dùng cùng một bước cải thiện lộ trình (2-opt) cho cả hai cách.",
         finding:
           "Sau 2-opt, đường đi dài hơn lời giải tham chiếu LKH-3 trung bình **2,68%** khi ưu tiên cạnh ngắn và **3,06%** khi dùng mạng tích chập đồ thị (GCN). Trong lần thử này, cách đơn giản vẫn cho đường đi ngắn hơn.",
@@ -215,7 +215,7 @@ export const content: Record<Lang, Content> = {
         title: "Màu sắc hay hình dạng?",
         tag: "XAI / Shortcut Learning · Dự án cá nhân",
         question:
-          "Nếu giữ nguyên nét chữ số và chỉ đổi màu, mô hình có đổi câu trả lời?",
+          "Nếu giữ nguyên nét\u00a0chữ\u00a0số và chỉ đổi màu, mô\u00a0hình có đổi câu trả\u00a0lời?",
         body: "Mình chạy 33 lượt thử nghiệm trên Colored MNIST. Khi tăng độ tương quan màu và nhãn trong lúc huấn luyện từ 0,50 lên 0,95, độ chính xác trên dữ liệu cùng phân phối tăng từ 97,97% lên 98,77%.",
         finding:
           "Khi đảo quy luật màu ở tập kiểm tra, độ chính xác lại giảm từ **97,85% xuống 85,40%**. Điểm cao trên dữ liệu quen thuộc có thể che giấu việc mô hình dựa vào màu để đoán nhãn.",
@@ -228,7 +228,7 @@ export const content: Record<Lang, Content> = {
         title: "Tra cứu tri thức y học cổ truyền",
         tag: "NLP / VTM-MEC · Đang phát triển",
         question:
-          "Nhiều chuyên gia AI có thể phối hợp thế nào để tra cứu kiến thức y học cổ truyền Việt Nam?",
+          "Nhiều chuyên\u00a0gia AI có\u00a0thể phối\u00a0hợp thế nào để tra\u00a0cứu kiến\u00a0thức y\u00a0học cổ\u00a0truyền Việt\u00a0Nam?",
         body: "Trong đồ án môn học, nhóm mình đang tìm hiểu cách kết hợp truy xuất tài liệu với sinh câu trả lời (RAG) trong hệ thống nhiều chuyên gia.",
         finding:
           "Mình điều phối nhóm, sàng lọc và làm sạch tài liệu, phụ trách phát triển RAG, tích hợp các thành phần và chạy thực nghiệm.",

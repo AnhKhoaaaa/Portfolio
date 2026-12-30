@@ -26,7 +26,7 @@ const studies: Record<string, Study> = {
       [
         [
           "Turn handling rules into constraints",
-          "Chuyển yêu cầu đóng gói thành ràng buộc",
+          "Chuyển yêu cầu đóng\u00a0gói thành ràng\u00a0buộc",
         ],
         [
           "A glass bottle must stay upright. That rules out rotations before the search starts. The solver checks carton dimensions and payload, then considers candidate positions at the edges of items already packed.",
@@ -150,7 +150,7 @@ const studies: Record<string, Study> = {
       [
         [
           "Priority test · Points out of 100",
-          "Thử đổi ưu tiên · Thang 100 điểm",
+          "Thử đổi ưu tiên · Thang 100\u00a0điểm",
         ],
         [
           "The top two options switch places when profit takes priority. Mung beans win by just one point.",
@@ -317,7 +317,7 @@ const studies: Record<string, Study> = {
       [
         [
           "SAT calls · Before and after reuse",
-          "Số lượt gọi SAT trước và sau khi dùng lại phép gán",
+          "Số lượt gọi SAT trước và sau khi dùng lại phép\u00a0gán",
         ],
         [
           "Reusing the satisfying assignment saves 44 calls on the tutorial board (42.3%).",

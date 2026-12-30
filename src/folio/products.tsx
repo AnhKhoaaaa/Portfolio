@@ -279,7 +279,8 @@ function Products() {
             </section>
             <section className="decision" id="decision">
               <h2>
-                {t("One field. Three choices.", "Một thửa ruộng, ba lựa chọn.")}
+                <span>{t("One field.", "Một thửa ruộng,")}</span>{" "}
+                <span>{t("Three choices.", "ba lựa chọn.")}</span>
               </h2>
               <div>
                 <p>

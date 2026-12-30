@@ -9,9 +9,18 @@ import "./book.css";
 import "./crossing.css";
 import { Passage } from "./passages";
 import { Finale } from "./finale";
-import { FirstLetter, Topics } from "./chapters";
+import { FirstLetter, TopicIntro } from "./chapters";
 import { useChapters } from "./navigation";
 import "./access.css";
+const topics = ["nco", "xai", "mec"];
+// Old bookmarks pointed at a selected tab. Each study now has its own anchor.
+const bookmark = new URL(location.href);
+const requested = bookmark.searchParams.get("topic");
+if (requested && topics.includes(requested)) {
+  bookmark.searchParams.delete("topic");
+  if (bookmark.hash === "#research") bookmark.hash = requested;
+  history.replaceState(history.state, "", bookmark);
+}
 function App() {
   const active = useChapters();
   const [vi, toggle] = useState(
@@ -21,15 +30,15 @@ function App() {
       () => matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
   const [pause, hold] = useState(false),
-    [review, choose] = useState(0),
     [hover, focus] = useState(-1);
-  const cv = useRef<HTMLDialogElement>(null);
+  const cv = "/cv/" + (vi ? "?lang=vi" : "");
   const stop = reduced || pause,
     lang = vi ? "vi" : "en",
     txt = vi ? vn : en,
     dict = content[lang].chapters;
   const props = { vi, stop };
-  const study = [dict.nco, dict.xai, dict.nlp][review];
+  const journal = "/research/" + (vi ? "?lang=vi" : "");
+
   const t = (a: string, b: string) => (vi ? b : a);
   const chapters = [
     ["process", t("Approach", "Tư duy")],
@@ -40,6 +49,10 @@ function App() {
   ];
   useEffect(() => {
     document.documentElement.lang = lang;
+    const url = new URL(location.href);
+    if (lang === "vi") url.searchParams.set("lang", "vi");
+    else url.searchParams.delete("lang");
+    history.replaceState(history.state, "", url);
   }, [lang]);
   useEffect(() => {
     const m = matchMedia("(prefers-reduced-motion: reduce)"),
@@ -47,17 +60,23 @@ function App() {
     m.addEventListener("change", update);
     return () => m.removeEventListener("change", update);
   }, []);
+  const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    function restoreResults() {
-      if (location.hash === "#gnn") choose(0);
-    }
-    window.addEventListener("hashchange", restoreResults);
-    return () => window.removeEventListener("hashchange", restoreResults);
+    const close = (event: Event) => {
+      if (menu.current && !menu.current.contains(event.target as Node))
+        menu.current.open = false;
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("focusin", close);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("focusin", close);
+    };
   }, []);
   function swap(change: () => void) {
     const section = Array.from(
       document.querySelectorAll<HTMLElement>(
-        "main>section, main>.interlude, .subjects, .lab, .findings, .comparison, .planner, .reader",
+        "main>section, main>.interlude, .studyChapter, .researchLead, .flip, .lab, .mecDiagram, .findings, .comparison, .planner, .reader",
       ),
     )
       .reverse()
@@ -80,24 +99,66 @@ function App() {
     ["Email", "mailto:" + profile.email],
     ["LinkedIn", profile.linkedin],
     ["GitHub", profile.github],
-    ["CV", "#cv"],
+    ["CV", cv],
   ];
   return (
     <>
-      <header>
+      <header className="homeBar">
         <a className="brand" href="#intro">
           Anh Khoa
         </a>
-        <nav aria-label={t("Chapters", "Các phần")}>
-          {chapters.map(([id, name]) => (
-            <a
-              key={id}
-              href={"#" + id}
-              aria-current={active === id ? "location" : undefined}
-            >
-              {name}
-            </a>
-          ))}
+        <nav aria-label={t("Main navigation", "Điều hướng chính")}>
+          <details
+            className="jumpMenu"
+            ref={menu}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector("summary")?.focus();
+              }
+            }}
+          >
+            <summary>
+              <span className="menuLong">
+                {t("On this page", "Trên trang này")}
+              </span>
+              <span className="menuShort">{t("Index", "Mục lục")}</span>
+              <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+                <path
+                  d="M1 1l5 5 5-5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  fill="none"
+                />
+              </svg>
+            </summary>
+            <div className="jumpLinks">
+              {chapters.map(([id, name]) => (
+                <a
+                  key={id}
+                  href={"#" + id}
+                  onClick={() => {
+                    if (menu.current) menu.current.open = false;
+                  }}
+                  aria-current={active === id ? "location" : undefined}
+                >
+                  {name}
+                </a>
+              ))}
+            </div>
+          </details>
+          <a href={journal}>
+            {chapters[1][1]} <span aria-hidden="true">↗</span>
+          </a>
+          <a href={"/products/" + (vi ? "?lang=vi" : "")}>
+            {chapters[2][1]} <span aria-hidden="true">↗</span>
+          </a>
+          <a href={"/side-projects/" + (vi ? "?lang=vi" : "")}>
+            {chapters[3][1]} <span aria-hidden="true">↗</span>
+          </a>
+          <a href={cv} aria-label={t("CV & Contact", "CV & Liên hệ")}>
+            CV <span aria-hidden="true">↗</span>
+          </a>
         </nav>
         <div className="prefs">
           {!reduced && (
@@ -144,7 +205,7 @@ function App() {
             <a className="scroll" href="#how">
               {t("How I think", "Cách mình tư duy")} ↓
             </a>
-            <a className="scroll" href="#gnn" onClick={() => choose(0)}>
+            <a className="scroll" href="#gnn">
               {t("GNN-TSP results", "Kết quả GNN-TSP")} ↓
             </a>
           </div>
@@ -152,126 +213,151 @@ function App() {
         <FirstLetter {...props} />
         <Thinking {...props} />
         <section id="research" className="chapter">
-          <div className="arrival" data-study={review}>
-            <div className="cap">
-              <span>01 / {txt[5][0]}</span>
-              <span>
-                {t(
-                  "Personal studies & team research",
-                  "Thí nghiệm cá nhân và nghiên cứu nhóm",
-                )}
-              </span>
-            </div>
-            <Topics vi={vi} review={review} choose={choose} />
-            {review === 1 && <FlipStudy vi={vi} />}
-            <div className="researchHead" hidden={review !== 0}>
-              <div className="essay">
-                <h2>{t("A shorter route?", "Có đường nào ngắn hơn?")}</h2>
-                <p>
-                  {t(
-                    "Can a neural network learn which stops to connect? I compared its choices with a simple rule that favors short edges, then used 2-opt to refine both routes.",
-                    "Mạng nơ-ron có học được cách chọn những điểm nên nối với nhau? Mình so sánh với quy tắc ưu tiên cạnh ngắn rồi dùng 2-opt để cải thiện cả hai lộ trình.",
+          {topics.map((topic, review) => {
+            const study = [dict.nco, dict.xai, dict.nlp][review];
+            return (
+              <section
+                key={topic}
+                className="studyChapter"
+                id={topic}
+                aria-labelledby={topic + "-name"}
+              >
+                <div className={review === 0 ? "arrival" : undefined}>
+                  {review === 0 && (
+                    <div className="cap">
+                      <span>01 / {txt[5][0]}</span>
+                      <a className="journalLink" href={journal}>
+                        {t("Explore research", "Xem sổ tay nghiên cứu")} →
+                      </a>
+                    </div>
                   )}
-                </p>
-                <small>
-                  {t(
-                    "A letter for every stop · 2-opt",
-                    "Mỗi điểm một lá thư · 2-opt",
-                  )}
-                </small>
-                <h3>
-                  {t(
-                    "Can you outsmart the algorithm?",
-                    "Bạn có thể vượt qua thuật toán?",
-                  )}
-                </h3>
-                <p>
-                  {t(
-                    "Trust your intuition. Connect every point, return to the start, and see whether 2-opt can improve your route.",
-                    "Tin vào trực giác của mình. Nối tất cả các điểm, quay về điểm xuất phát và xem 2-opt có thể làm tốt hơn không.",
-                  )}
-                </p>
-                <p>
-                  {t(
-                    "2-opt replaces two connections whenever doing so makes the route shorter.",
-                    "2-opt thay đổi hai cạnh mỗi khi cách nối mới giúp rút ngắn đường đi.",
-                  )}
-                </p>
-                <small>
-                  {t(
-                    "10 stops here. In my study, 100 routes with 20 stops each.",
-                    "Thử với 10 điểm. Trong nghiên cứu, mình dùng 100 bài toán, mỗi bài 20 điểm.",
-                  )}
-                </small>
-                <a className="evidence" href="#gnn">
-                  {t("Compare my results", "So sánh kết quả")} ↓
-                </a>
-              </div>
-              <Lab {...props} />
-            </div>
-          </div>
-          <div className="findings" id="gnn" tabIndex={-1}>
-            <article>
-              <div>
-                <small>{study.tag}</small>
-                <h3>{study.question}</h3>
-                <details key={review}>
-                  <summary>
-                    {t("Terms in this study", "Giải thích thuật ngữ")}
-                  </summary>
-                  <p>
-                    {
-                      [
-                        t(
-                          "The traveling salesman problem (TSP) asks for a short round trip through every stop. A graph neural network (GNN) uses connections between stops to rank possible edges. GCN is the kind of GNN I tested. LKH-3 gives a reference route, which may not be the shortest possible.",
-                          "Bài toán người du lịch (TSP) tìm đường ngắn qua mọi điểm rồi quay về nơi xuất phát. Mạng nơ-ron đồ thị (GNN) dùng liên kết giữa các điểm để xếp hạng các cạnh. GCN là loại GNN mình thử. LKH-3 cho đường đi tham chiếu, chưa chắc ngắn nhất.",
-                        ),
-                        t(
-                          "Explainable AI (XAI) studies why a model makes a prediction. In Colored MNIST, a digit has a shape and a color. My image classifier (a CNN) learned by minimizing average training error (ERM). Swapping ink colors helps reveal which clue it used.",
-                          "AI có thể giải thích (XAI) tìm hiểu vì sao mô hình đưa ra dự đoán. Với Colored MNIST, mỗi chữ số có hình dạng và màu mực. Mạng nhận dạng ảnh (CNN) học bằng cách giảm sai số trung bình trên tập huấn luyện (ERM). Đổi màu mực giúp kiểm tra mô hình dựa vào dấu hiệu nào.",
-                        ),
-                        t(
-                          "VTM-MEC explores collaboration among AI specialists in Vietnamese traditional medicine. Retrieval-augmented generation (RAG) looks up relevant passages before drafting an answer.",
-                          "VTM-MEC nghiên cứu cách các mô hình AI phối hợp trong lĩnh vực y học cổ truyền Việt Nam. Với RAG, hệ thống tìm đoạn tài liệu liên quan trước khi soạn câu trả lời.",
-                        ),
-                      ][review]
-                    }
-                  </p>
-                </details>
-              </div>
-              <div>
-                {review === 0 && (
-                  <div className="comparison">
-                    <small>
-                      {t(
-                        "Average gap to LKH-3 after 2-opt · lower is better",
-                        "Độ lệch trung bình so với LKH-3 sau 2-opt · thấp hơn là tốt hơn",
-                      )}
-                    </small>
-                    {results.nco.map((v, i) => (
-                      <div key={i}>
-                        <span>{i ? "GCN" : t("Distance", "Khoảng cách")}</span>
-                        <meter min={0} max={4} value={v} />
-                        <b>
-                          {v.toLocaleString(lang, {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
-                          %
-                        </b>
+                  <TopicIntro vi={vi} index={review} stop={stop} />
+                  {review === 1 && <FlipStudy vi={vi} />}
+                  {review === 0 && (
+                    <div className="researchHead">
+                      <div className="essay">
+                        <h2>
+                          {t("A shorter route?", "Có đường nào ngắn hơn?")}
+                        </h2>
+                        <p>
+                          {t(
+                            "Can a neural network learn which stops to connect? I compared its choices with a simple rule that favors short edges, then used 2-opt to refine both routes.",
+                            "Mạng nơ-ron có học được cách chọn những điểm nên nối với nhau? Mình so sánh với quy tắc ưu tiên cạnh ngắn rồi dùng 2-opt để cải thiện cả hai lộ trình.",
+                          )}
+                        </p>
+                        <small>
+                          {t(
+                            "A letter for every stop · 2-opt",
+                            "Mỗi điểm một lá thư · 2-opt",
+                          )}
+                        </small>
+                        <h3>
+                          {t(
+                            "Can you outsmart the algorithm?",
+                            "Bạn có thể vượt qua thuật toán?",
+                          )}
+                        </h3>
+                        <p>
+                          {t(
+                            "Trust your intuition. Connect every point, return to the start, and see whether 2-opt can improve your route.",
+                            "Tin vào trực giác của mình. Nối tất cả các điểm, quay về điểm xuất phát và xem 2-opt có thể làm tốt hơn không.",
+                          )}
+                        </p>
+                        <p>
+                          {t(
+                            "2-opt replaces two connections whenever doing so makes the route shorter.",
+                            "2-opt thay đổi hai cạnh mỗi khi cách nối mới giúp rút ngắn đường đi.",
+                          )}
+                        </p>
+                        <small>
+                          {t(
+                            "10 stops here. In my study, 100 routes with 20 stops each.",
+                            "Thử với 10 điểm. Trong nghiên cứu, mình dùng 100 bài toán, mỗi bài 20 điểm.",
+                          )}
+                        </small>
+                        <a className="evidence" href="#gnn">
+                          {t("Compare my results", "So sánh kết quả")} ↓
+                        </a>
                       </div>
-                    ))}
-                  </div>
-                )}
-                <p>{study.body}</p>
-                <p>
-                  {study.finding
-                    ?.split("**")
-                    .map((s, i) => (i % 2 ? <b key={i}>{s}</b> : s))}
-                </p>
-              </div>
-            </article>
-          </div>
+                      <Lab {...props} />
+                    </div>
+                  )}
+                </div>
+                <div
+                  className="findings"
+                  id={review === 0 ? "gnn" : undefined}
+                  tabIndex={-1}
+                >
+                  <article>
+                    <div>
+                      <small>{study.tag}</small>
+                      <h3>{study.question}</h3>
+                      <details>
+                        <summary>
+                          {t("Terms in this study", "Giải thích thuật ngữ")}
+                        </summary>
+                        <p>
+                          {
+                            [
+                              t(
+                                "The traveling salesman problem (TSP) asks for a short round trip through every stop. A graph neural network (GNN) uses connections between stops to rank possible edges. GCN is the kind of GNN I tested. LKH-3 gives a reference route, which may not be the shortest possible.",
+                                "Bài toán người du lịch (TSP) tìm đường ngắn qua mọi điểm rồi quay về nơi xuất phát. Mạng nơ-ron đồ thị (GNN) dùng liên kết giữa các điểm để xếp hạng các cạnh. GCN là loại GNN mình thử. LKH-3 cho đường đi tham chiếu, chưa chắc ngắn nhất.",
+                              ),
+                              t(
+                                "Explainable AI (XAI) studies why a model makes a prediction. In Colored MNIST, a digit has a shape and a color. My image classifier (a CNN) learned by minimizing average training error (ERM). Swapping ink colors helps reveal which clue it used.",
+                                "AI có thể giải thích (XAI) tìm hiểu vì sao mô hình đưa ra dự đoán. Với Colored MNIST, mỗi chữ số có hình dạng và màu mực. Mạng nhận dạng ảnh (CNN) học bằng cách giảm sai số trung bình trên tập huấn luyện (ERM). Đổi màu mực giúp kiểm tra mô hình dựa vào dấu hiệu nào.",
+                              ),
+                              t(
+                                "VTM-MEC explores collaboration among AI specialists in Vietnamese traditional medicine. Retrieval-augmented generation (RAG) looks up relevant passages before drafting an answer.",
+                                "VTM-MEC nghiên cứu cách các mô hình AI phối hợp trong lĩnh vực y học cổ truyền Việt Nam. Với RAG, hệ thống tìm đoạn tài liệu liên quan trước khi soạn câu trả lời.",
+                              ),
+                            ][review]
+                          }
+                        </p>
+                      </details>
+                    </div>
+                    <div>
+                      {review === 0 && (
+                        <div className="comparison">
+                          <small>
+                            {t(
+                              "Average gap to LKH-3 after 2-opt · lower is better",
+                              "Độ lệch trung bình so với LKH-3 sau 2-opt · thấp hơn là tốt hơn",
+                            )}
+                          </small>
+                          {results.nco.map((v, i) => (
+                            <div key={i}>
+                              <span>
+                                {i ? "GCN" : t("Distance", "Khoảng cách")}
+                              </span>
+                              <meter min={0} max={4} value={v} />
+                              <b>
+                                {v.toLocaleString(lang, {
+                                  minimumFractionDigits: 2,
+                                  maximumFractionDigits: 2,
+                                })}
+                                %
+                              </b>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      <p>{study.body}</p>
+                      <p>
+                        {study.finding
+                          ?.split("**")
+                          .map((s, i) => (i % 2 ? <b key={i}>{s}</b> : s))}
+                      </p>
+                    </div>
+                  </article>
+                  <a className="journalLink" href={journal + "#" + topic}>
+                    {t("Read my notes on", "Đọc ghi chú về")}{" "}
+                    {topic.toUpperCase()} →
+                  </a>
+                </div>
+              </section>
+            );
+          })}
         </section>
         <Passage
           kind="products"
@@ -335,7 +421,15 @@ function App() {
           </div>
           <div className="sideTitle">
             <h2>{txt[7][1]}</h2>
-            <p>{txt[7][2]}</p>
+            <div>
+              <p>{txt[7][2]}</p>
+              <a
+                className="openDesk"
+                href={"/side-projects/" + (vi ? "?lang=vi" : "")}
+              >
+                {t("Explore SciRead", "Khám phá SciRead")} →
+              </a>
+            </div>
           </div>
           <Reader vi={vi} />
           <article>
@@ -391,12 +485,6 @@ function App() {
                   onMouseLeave={() => focus(-1)}
                   onFocus={() => focus(i)}
                   onBlur={() => focus(-1)}
-                  onClick={(e) => {
-                    if (i === 3) {
-                      e.preventDefault();
-                      cv.current?.showModal();
-                    }
-                  }}
                 >
                   {l}
                 </a>
@@ -405,25 +493,6 @@ function App() {
           </div>
         </Finale>
       </main>
-      <dialog ref={cv} aria-label="CV">
-        <form method="dialog">
-          <button className="solid">{t("Close", "Đóng")} ×</button>
-        </form>
-        <h3>Lê Công Anh Khoa</h3>
-        <p>
-          {words.university[+vi]}
-          <br />
-          {words.degree[+vi]}
-        </p>
-        <p>{profile.email}</p>
-        {Object.values(dict).map((item) => (
-          <div key={item.title}>
-            <h4>{item.tag}</h4>
-            <p>{item.body}</p>
-            <p>{item.finding?.replaceAll("**", "")}</p>
-          </div>
-        ))}
-      </dialog>
     </>
   );
 }

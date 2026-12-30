@@ -110,7 +110,7 @@ export function Placement({ vi }: { vi: boolean }) {
 
 type Pair = [string, string];
 type Story = {
-  reason: Pair;
+  reason: [Pair, Pair];
   challenge: Pair;
   approach: Pair;
   tradeoff: Pair;
@@ -119,7 +119,10 @@ type Story = {
 };
 const stories: Record<string, Story> = {
   optipack: {
-    reason: ["The last centimetre matters", "Chỉ thiếu một centimet"],
+    reason: [
+      ["One centimetre", "too short"],
+      ["Chỉ thiếu", "một centimet"],
+    ],
     challenge: [
       "A box can have room to spare and still be too short for a bottle. The person at the packing table needs to know which way each item can turn before sealing the order.",
       "Thùng vẫn còn nhiều chỗ trống mà chai lại cao quá mép. Trước khi dán thùng, người đóng gói cần biết món nào được xoay ngang và món nào phải đặt đứng.",
@@ -173,8 +176,8 @@ const stories: Record<string, Story> = {
   },
   imove: {
     reason: [
-      "A rain forecast halfway through the day",
-      "Khi dự báo mưa đến giữa ngày",
+      ["A rain forecast", "at midday"],
+      ["Khi dự báo mưa", "đến giữa ngày"],
     ],
     challenge: [
       "A visitor has already picked the morning sights and booked dinner. Moving one outdoor stop indoors changes two journeys. Starting over would also discard the choices that still work.",
@@ -212,7 +215,10 @@ const stories: Record<string, Story> = {
     ],
   },
   piggy: {
-    reason: ["Two goals share one paycheck", "Hai mục tiêu, một khoản lương"],
+    reason: [
+      ["Two goals,", "one paycheck"],
+      ["Hai mục tiêu,", "một khoản lương"],
+    ],
     challenge: [
       "In the team’s test scenario, one person wants to travel to Japan next year and buy a home in five years. Both goals draw from the same monthly balance. An unexpected expense affects both.",
       "Trong kịch bản thử nghiệm của nhóm, một người muốn đi Nhật năm sau và mua nhà trong năm năm tới. Cả hai mục tiêu đều dùng chung phần dư mỗi tháng. Chỉ một khoản chi bất ngờ cũng có thể ảnh hưởng đến cả hai.",
@@ -232,8 +238,8 @@ const stories: Record<string, Story> = {
   },
   griductive: {
     reason: [
-      "A hint that leaves the puzzle yours",
-      "Gợi ý vừa đủ để bạn tự giải tiếp",
+      ["A hint that leaves", "the puzzle yours"],
+      ["Gợi ý vừa đủ", "để bạn tự giải tiếp"],
     ],
     challenge: [
       "A player can suspect a square is safe and still have no way to prove it. A useful hint needs to point to the clue that rules out the other possibility.",
@@ -453,7 +459,9 @@ export function CaseStory({ product, vi }: { product: Product; vi: boolean }) {
         />
       </section>
       <section className="decision" id="decision">
-        <h2>{detail.reason[i]}</h2>
+        <h2>
+          <span>{detail.reason[i][0]}</span> <span>{detail.reason[i][1]}</span>
+        </h2>
         <p>{detail.challenge[i]}</p>
       </section>
       {id === "griductive" && <GriductiveFilm vi={vi} />}

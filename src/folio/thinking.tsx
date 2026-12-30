@@ -23,6 +23,32 @@ export function Thinking({ vi, stop }: { vi: boolean; stop: boolean }) {
     const first = el.querySelector<HTMLElement>(".flight")!;
     const destination = root.querySelector<HTMLElement>(".arrival")!;
     const graph = destination.querySelector<HTMLElement>(".chart")!;
+    const lens = { x: 0, y: 0, weight: 0 };
+    let aimX = 0,
+      aimY = 0,
+      inspectUntil = 0;
+    const release = () => {
+      inspectUntil = 0;
+    };
+    function leaveMap(event: PointerEvent) {
+      // A tap ends with pointerleave. Keep the inspected detail in view briefly.
+      if (event.pointerType !== "touch") release();
+    }
+    function inspect(event: PointerEvent) {
+      if (stage >= 1.5 || reduced.current || !event.isPrimary) return;
+      // The canvas is fixed to the viewport, the hit area to the figure.
+      const { w, h } = scene.frame;
+      const scale = Math.min(w / 800, h / 504);
+      const x = (event.offsetX - w / 2) / scale,
+        y = (event.offsetY - h / 2) / scale - 8;
+      aimX = 400 + x * Math.cos(0.05) - y * Math.sin(0.05);
+      aimY = 260 + y * Math.cos(0.05) + x * Math.sin(0.05);
+      if (lens.weight < 0.01) {
+        lens.x = aimX;
+        lens.y = aimY;
+      }
+      inspectUntil = clock.current + 1.8;
+    }
 
     let scene: Scene,
       frame = 0,
@@ -32,6 +58,8 @@ export function Thinking({ vi, stop }: { vi: boolean; stop: boolean }) {
       y = 0,
       span = 0,
       bridge = 0;
+    let stage = 0,
+      trial = 0;
     let currentStep = 0,
       previous = -1,
       previousStop = false,
@@ -104,49 +132,80 @@ export function Thinking({ vi, stop }: { vi: boolean; stop: boolean }) {
       const skip = still && pausedAt === undefined;
       const p = skip ? (raw >= 0.78 ? 1 : 0) : raw;
       const current = Math.min(3, Math.floor(part));
-      const stage = skip
-        ? current
-        : [1, 2, 3].reduce((s, i) => s + ramp(part, i - 0.23, i + 0.23), 0);
       const playing = visible && !still && p < 0.8 && !document.hidden;
-      if (playing && last) clock.current += Math.min(48, now - last) / 1000;
+      const dt = last && playing ? Math.min(48, now - last) : 0;
+      clock.current += dt / 1000;
       last = playing ? now : 0;
+      // Smooth only the illustration. Wheel, touch and anchor navigation stay native.
+      const target =
+        ramp(part, 0.69, 1.31) +
+        ramp(part, 1.69, 2.31) +
+        ramp(part, 2.69, 3.31);
+      if (skip) stage = current;
+      else if (!still) {
+        const delta = target - stage;
+        stage =
+          !dt || p > 0 || Math.abs(delta) > 0.95 || Math.abs(delta) < 0.001
+            ? target
+            : stage - delta * Math.expm1(-dt / 44);
+      }
+      if (previous !== position || !visible || still) release();
+      if (skip) lens.weight = 0;
+      const follow = -Math.expm1(-dt / 75);
+      lens.x += (aimX - lens.x) * follow;
+      lens.y += (aimY - lens.y) * follow;
+      lens.weight +=
+        ((clock.current < inspectUntil ? 1 : 0) - lens.weight) *
+        -Math.expm1(-dt / 115);
+      // Hold the letters at the postmark until the reader enters the trial.
+      if (stage <= 1) trial = 0;
+      else if (current >= 2 || trial > 0) trial += dt / 1000;
       if (previous !== position || dirty || previousStop !== still) {
+        const bridgeChanged =
+          dirty ||
+          raw > 0 ||
+          previous > distance.current ||
+          previousStop !== still;
         previous = position;
         previousStop = still;
         dirty = false;
-        const arrival = ramp(p, 0.72, 0.965);
-        const hide = ramp(p, 0, 0.235);
+
         const prop = (name: string, value: number | string) =>
           pane.style.setProperty("--" + name, String(value));
-        destination.style.setProperty("--landing", String(arrival));
-        destination.style.setProperty("--graph", String(ramp(p, 0.89, 0.96)));
         progressBar.style.setProperty("--pct", String(progress));
-        prop(
-          "wordScale",
-          0.6 + 0.4 * ramp(p, 0.18, 0.42) - 0.77 * ramp(p, 0.51, 0.77),
-        );
-        prop("wordShow", ramp(p, 0.17, 0.31) * (1 - ramp(p, 0.7, 0.8)));
-        prop("fade", 1 - hide);
-        prop("open", ramp(p, 0.13, 0.75));
+        if (bridgeChanged) {
+          const arrival = ramp(p, 0.72, 0.965);
+          const hide = ramp(p, 0, 0.235);
+          destination.style.setProperty("--landing", String(arrival));
+          destination.style.setProperty("--graph", String(ramp(p, 0.89, 0.96)));
 
-        prop(
-          "canvasFade",
-          1 - (scene.radius ? ramp(p, 0.9, 0.995) : ramp(p, 0.59, 0.76)),
-        );
-        prop("line", ramp(p, 0.2, 0.39) * (1 - ramp(p, 0.56, 0.73)));
-        prop(
-          "rise",
-          (1 - ramp(p, 0.15, 0.41) - ramp(p, 0.55, 0.74)) * 24 + "px",
-        );
-        // Hold the destination in register for the last part of the dissolve.
-        destination.style.setProperty(
-          "--align",
-          raw > 0.69 && !skip ? Math.min(0, position - span) + "px" : "0px",
-        );
-        const ready = p >= 0.96;
-        destination.toggleAttribute("data-covered", !ready);
+          prop(
+            "wordScale",
+            0.6 + 0.4 * ramp(p, 0.18, 0.42) - 0.77 * ramp(p, 0.51, 0.77),
+          );
+          prop("wordShow", ramp(p, 0.17, 0.31) * (1 - ramp(p, 0.7, 0.8)));
+          prop("fade", 1 - hide);
+          prop("open", ramp(p, 0.13, 0.75));
 
-        pane.toggleAttribute("data-covered", p > 0.28);
+          prop(
+            "canvasFade",
+            1 - (scene.radius ? ramp(p, 0.9, 0.995) : ramp(p, 0.59, 0.76)),
+          );
+          prop("line", ramp(p, 0.2, 0.39) * (1 - ramp(p, 0.56, 0.73)));
+          prop(
+            "rise",
+            (1 - ramp(p, 0.15, 0.41) - ramp(p, 0.55, 0.74)) * 24 + "px",
+          );
+          // Hold the destination in register for the last part of the dissolve.
+          destination.style.setProperty(
+            "--align",
+            raw > 0.69 && !skip ? Math.min(0, position - span) + "px" : "0px",
+          );
+          const ready = p >= 0.96;
+          destination.toggleAttribute("data-covered", !ready);
+
+          pane.toggleAttribute("data-covered", p > 0.28);
+        }
         if (currentStep !== current) {
           prop("enter", current > currentStep ? "14px" : "-14px");
           currentStep = current;
@@ -158,8 +217,10 @@ export function Thinking({ vi, stop }: { vi: boolean; stop: boolean }) {
           g,
           scene,
           skip ? 4.9 : clock.current,
+          skip ? 4.9 : trial,
           stage,
           p,
+          lens,
           graph.dataset.route,
         );
       if (playing) wake();
@@ -187,6 +248,9 @@ export function Thinking({ vi, stop }: { vi: boolean; stop: boolean }) {
       (e) => sizes.observe(e),
     );
     window.addEventListener("scroll", wake, { passive: true });
+    first.addEventListener("pointermove", inspect, { passive: true });
+    first.addEventListener("pointerdown", inspect, { passive: true });
+    first.addEventListener("pointerleave", leaveMap);
     window.addEventListener("resize", refresh);
     document.addEventListener("visibilitychange", wake);
     const mode = new MutationObserver(() => {
@@ -201,6 +265,9 @@ export function Thinking({ vi, stop }: { vi: boolean; stop: boolean }) {
       sizes.disconnect();
       mode.disconnect();
       window.removeEventListener("scroll", wake);
+      first.removeEventListener("pointermove", inspect);
+      first.removeEventListener("pointerdown", inspect);
+      first.removeEventListener("pointerleave", leaveMap);
       window.removeEventListener("resize", refresh);
       document.removeEventListener("visibilitychange", wake);
     };
@@ -228,7 +295,7 @@ export function Thinking({ vi, stop }: { vi: boolean; stop: boolean }) {
             onClick={() => {
               document.getElementById("research")?.scrollIntoView();
               document
-                .querySelector<HTMLButtonElement>(".subjects button")
+                .querySelector<HTMLAnchorElement>("#research .journalLink")
                 ?.focus({ preventScroll: true });
             }}
           >

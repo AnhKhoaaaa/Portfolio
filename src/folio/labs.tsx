@@ -598,12 +598,65 @@ export function FlipStudy({ vi }: { vi: boolean }) {
     </div>
   );
 }
+export function SampleAnswer({
+  vi,
+  answer,
+}: {
+  vi: boolean;
+  answer: [string, string];
+}) {
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLoading(false), 700);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return (
+    <div className="sampleAnswer">
+      <div className="aiByline">
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          aria-hidden="true"
+          fill="none"
+        >
+          <path
+            d="M2 12Q10 12 16 19Q22 12 30 12V25Q22 25 16 30Q10 25 2 25ZM16 19V30"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M16 0Q17 7 24 8Q17 9 16 16Q15 9 8 8Q15 7 16 0M26 1Q26 4 30 5Q26 6 26 9Q25 6 22 5Q25 4 26 1"
+            fill="currentColor"
+          />
+        </svg>
+        SciRead AI
+        {loading && (
+          <span className="readingWait">
+            {vi ? "Đang đọc đoạn trích…" : "Reading the passage…"}
+          </span>
+        )}
+      </div>
+      <div
+        aria-busy={loading}
+        style={{ visibility: loading ? "hidden" : "visible" }}
+      >
+        {answer.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Reader({ vi }: { vi: boolean }) {
   const [i, pick] = useState(0),
     [action, change] = useState(1);
   const n = notes[i];
+  const guide = n[vi ? "vi" : "en"];
   return (
-    <div className="reader">
+    <div className="reader" id="sciread">
       <div className="cap">
         <b>SciRead</b>
         <span>
@@ -624,7 +677,7 @@ export function Reader({ vi }: { vi: boolean }) {
               aria-pressed={i === j}
               onClick={() => pick(j)}
             >
-              {item[0]}
+              {item.passage}
             </button>
           ))}
         </div>
@@ -650,7 +703,7 @@ export function Reader({ vi }: { vi: boolean }) {
               </button>
             ))}
           </div>
-          <div aria-live="polite">
+          <div className="guideText" aria-live="polite" aria-atomic="true">
             <div className="readSteps">
               {vi ? "Đoạn" : "Passage"} 0{i + 1} ·{" "}
               {action === 0
@@ -663,10 +716,15 @@ export function Reader({ vi }: { vi: boolean }) {
                     ? "Câu hỏi mẫu"
                     : "Sample question"}
             </div>
-            {action === 2 && <b>{n[4 + +vi]}</b>}
-            <p lang={!action || vi ? "vi" : "en"}>
-              {n[action === 0 ? 1 : (action === 1 ? 2 : 6) + +vi]}
-            </p>
+            {action === 0 && <p lang="vi">{n.translation}</p>}
+            {action === 1 &&
+              guide.explanation.map((line) => <p key={line}>{line}</p>)}
+            {action === 2 && (
+              <>
+                <b>{guide.question}</b>
+                <SampleAnswer key={i} vi={vi} answer={guide.answer} />
+              </>
+            )}
           </div>
         </div>
       </div>

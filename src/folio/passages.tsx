@@ -11,10 +11,13 @@ const { sin, cos, PI } = Math;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // Reuse the ten stops as the control points of a field of engraved furrows.
-function land(c: Brush, p: number, t: number) {
+function land(c: Brush, p: number, t: number, width: number) {
   const open = ramp(p, 0.18, 0.81);
+  // Continue the engraving to both canvas edges without stretching the bird or sun.
+  const left = (900 - width) / 2 - 2;
+  const samples = Math.min(400, Math.ceil(width / 10));
   const row = (x: number, j: number) =>
-    224 +
+    212 +
     j * 3.2 +
     (18 + j * 0.2) * sin(x * 0.009 + j * 0.039 + t * 0.23) +
     14 * cos(x * 0.015 - j * 0.025);
@@ -24,17 +27,17 @@ function land(c: Brush, p: number, t: number) {
   satellite(c, 260, 108, 0.62);
   c.restore();
   for (let i = 0; i < 55; i++) {
-    const grow = ramp(p, 0.04 + i * 0.006, 0.45 + i * 0.009);
+    const grow = ramp(p, 0.04 + i * 0.006, 0.42 + i * 0.007);
     if (!grow) continue;
     const j = i % 10,
       a = nodes[start[j]],
       b = nodes[start[(j + 1) % 10]];
-    const unfold = ramp(p, 0.12 + j * 0.008, 0.76 + j * 0.012);
+    const unfold = ramp(p, 0.12 + j * 0.008, 0.72 + j * 0.008);
     c.globalAlpha = i < 10 ? 1 : ramp(p, 0.27, 0.7);
     c.beginPath();
-    for (let k = 0; k <= 90; k++) {
-      const u = (k / 90) * grow,
-        x = 900 * u;
+    for (let k = 0; k <= samples; k++) {
+      const u = (k / samples) * grow,
+        x = left + (width + 4) * u;
       c.lineTo(
         mix(100 + 7 * mix(a[0], b[0], u), x, unfold),
         mix(30 + 3.7 * mix(a[1], b[1], u), row(x, i), unfold),
@@ -46,8 +49,8 @@ function land(c: Brush, p: number, t: number) {
     if (i < 10)
       dot(
         c,
-        mix(100 + 7 * a[0], 0, unfold),
-        mix(30 + 3.7 * a[1], row(0, i), unfold),
+        mix(100 + 7 * a[0], left, unfold),
+        mix(30 + 3.7 * a[1], row(left, i), unfold),
         7 * (1 - unfold),
         rust,
       );
@@ -265,13 +268,14 @@ export function Passage({
       }
       c.resetTransform();
       c.clearRect(0, 0, canvas.width, canvas.height);
+      if (!canvas.width || !canvas.height) return;
       const scale = Math.min(canvas.width / 900, canvas.height / 430);
       c.translate(
         (canvas.width - 900 * scale) / 2,
         (canvas.height - 430 * scale) / 2,
       );
       c.scale(scale, scale);
-      if (kind === "products") land(c, p, clock.current);
+      if (kind === "products") land(c, p, clock.current, canvas.width / scale);
       if (kind === "side") book(c, p, clock.current);
 
       if (!stop && p > 0 && p < 1) wake();

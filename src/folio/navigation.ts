@@ -18,10 +18,31 @@ export function useChapters() {
       },
     ).reverse();
     let frame = 0;
+    let pinned: HTMLElement | null = null;
+    let pinnedY = -1;
     function update() {
       frame = 0;
       const top = header.offsetHeight;
-      const line = top + (innerHeight - top) * 0.32;
+      // Keep a deep link aligned across font loads and breakpoint changes.
+      // Once the reader scrolls away, leave the reading position alone.
+      const target = document.getElementById(location.hash.slice(1));
+      if (
+        target &&
+        target === pinned &&
+        scrollY === pinnedY &&
+        Math.abs(target.getBoundingClientRect().top - top) > 2
+      )
+        target.scrollIntoView({ behavior: "instant" });
+      pinned =
+        target && Math.abs(target.getBoundingClientRect().top - top) <= 2
+          ? target
+          : null;
+      pinnedY = scrollY;
+      // The final chapter can be shorter than the available reading area.
+      const atEnd =
+        scrollY > 0 &&
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const line = atEnd ? innerHeight : top + (innerHeight - top) * 0.32;
       setActive(
         markers.find(({ start }) => start.getBoundingClientRect().top <= line)
           ?.id ?? "",
@@ -65,16 +86,12 @@ export function useChapters() {
           rect.height < innerHeight - header.offsetHeight &&
           (rect.top < header.offsetHeight + 4 || rect.bottom > innerHeight - 4)
         )
-          if (node.closest(".subjects"))
-            document
-              .getElementById("research")
-              ?.scrollIntoView({ behavior: "instant" });
-          else node.scrollIntoView({ behavior: "instant", block: "center" });
+          node.scrollIntoView({ behavior: "instant", block: "center" });
       }
     }
     const observer = new ResizeObserver(schedule);
     observer.observe(main);
-    // Both pages render client-side, so the fragment may precede its target.
+    // Pages render client-side, so the fragment may precede its target.
     const initial = document.getElementById(location.hash.slice(1));
     if (initial && scrollY === 0)
       initial.scrollIntoView({ behavior: "instant" });

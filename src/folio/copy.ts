@@ -57,7 +57,7 @@ export const en = [
   ],
   [
     "Side Projects",
-    "Some ideas follow me home.",
+    "Some ideas follow\u00a0me home.",
     "A small inconvenience, a passing thought, or a little curiosity. Sometimes, that’s enough to keep me building long after the day is over.",
     "Open SciRead",
   ],
@@ -82,7 +82,7 @@ export const vn = [
   ],
   [
     "Triển khai",
-    "Đưa vào thực tế thì sao?",
+    "Đưa vào thực\u00a0tế thì sao?",
     "Mình triển khai giải pháp rồi thử lại trong tình huống ban đầu. Chỗ nào còn vướng, mình sửa rồi thử tiếp.",
   ],
   [
@@ -99,7 +99,7 @@ export const vn = [
   ],
   [
     "Dự án cá nhân",
-    "Có những ý tưởng cứ theo mình về nhà.",
+    "Có những ý\u00a0tưởng cứ theo mình về\u00a0nhà.",
     "Một bất tiện nhỏ, một suy nghĩ thoáng qua hay đôi chút tò mò. Đôi khi, chừng ấy cũng đủ để mình ngồi lại và làm thêm một thứ gì đó.",
     "Mở SciRead",
   ],
@@ -124,27 +124,75 @@ export const captions = [
     "Giao thư, nhận hồi âm và thử lại cả vòng.",
   ],
 ];
-export const notes = [
-  [
-    "A 2-opt move removes two edges from a tour and reconnects the route.",
-    "Một bước 2-opt bỏ hai cạnh khỏi hành trình rồi nối lại đường đi.",
-    "Reversing the stops between the two cuts keeps every stop on the route.",
-    "Đảo thứ tự các điểm ở giữa hai chỗ cắt. Mọi điểm đều còn trên đường đi.",
-    "Does the route skip a stop?",
-    "Đường đi có bỏ sót điểm nào không?",
-    "No. The order changes, but each stop remains.",
-    "Không. Chỉ thứ tự thay đổi.",
-  ],
-  [
-    "A locally optimal route can still be longer than the shortest possible route.",
-    "Một đường đi tối ưu cục bộ vẫn có thể dài hơn đường ngắn nhất có thể.",
-    "One swap may not help, even if a larger rearrangement would.",
-    "Một lần đổi cạnh có thể không hiệu quả dù thay đổi nhiều cạnh cùng lúc sẽ có ích.",
-    "Does 2-opt guarantee the shortest route?",
-    "2-opt có đảm bảo đường ngắn nhất không?",
-    "No. It can stop when no single 2-opt move improves the tour.",
-    "Không. Nó có thể dừng khi không còn bước 2-opt nào rút ngắn được đường.",
-  ],
+type ReadingNote = {
+  passage: string;
+  translation: string;
+  en: ReadingGuide;
+  vi: ReadingGuide;
+};
+type ReadingGuide = {
+  explanation: [string, string];
+  question: string;
+  answer: [string, string];
+};
+export const notes: ReadingNote[] = [
+  {
+    passage:
+      "A 2-opt move removes two edges from a tour and reconnects the route.",
+    translation:
+      "Trong một bước 2-opt, ta bỏ hai cạnh của một chu trình rồi nối lại để tạo thành một chu trình mới.",
+    en: {
+      explanation: [
+        "Imagine a delivery route A → B → C → D → A. Cut the links A–B and C–D. Now join A to C and B to D. You get A → C → B → D → A.",
+        "The middle stretch runs in reverse. If the two new links are shorter in total than the two you cut, the whole trip gets shorter. That’s the test 2-opt repeats.",
+      ],
+      question: "Why reverse part of the route? Could I skip a stop?",
+      answer: [
+        "No stop disappears. Cutting two links leaves two pieces of the trip. Reversing one piece lets you join them back into a single loop.",
+        "For example, B → C → D becomes D → C → B. You still visit all three stops once. On a map where distances are the same both ways, only the two links at the ends affect the saving.",
+      ],
+    },
+    vi: {
+      explanation: [
+        "Giả sử bạn giao thư theo vòng A → B → C → D → A. Hãy bỏ hai đoạn A–B và C–D, rồi nối A với C và B với D. Lộ trình mới là A → C → B → D → A.",
+        "Bạn vừa đảo chiều đoạn giữa. Nếu tổng độ dài hai đoạn mới nhỏ hơn tổng độ dài hai đoạn đã bỏ, cả chuyến đi sẽ ngắn hơn. Đó là phép so sánh mà 2-opt lặp lại.",
+      ],
+      question:
+        "Vì sao phải đảo chiều một đoạn? Liệu có bỏ sót điểm nào không?",
+      answer: [
+        "Bạn vẫn đi qua đủ các điểm. Khi cắt hai cạnh, bạn có hai đoạn đường rời nhau. Đảo chiều một đoạn giúp nối chúng lại thành một vòng duy nhất theo cách mới.",
+        "Ví dụ, B → C → D trở thành D → C → B. Bạn vẫn ghé mỗi điểm đúng một lần. Nếu quãng đường đi và về bằng nhau, phần tiết kiệm chỉ đến từ hai cạnh nối ở hai đầu.",
+      ],
+    },
+  },
+  {
+    passage:
+      "A locally optimal route can still be longer than the shortest possible route.",
+    translation:
+      "Một lộ trình tối ưu cục bộ vẫn có thể dài hơn lộ trình ngắn nhất.",
+    en: {
+      explanation: [
+        "“Local” describes the changes you’ve tried. With 2-opt, you check every route you can reach by cutting and reconnecting just two links.",
+        "Imagine you’re down to 12 km and no such swap saves any distance. An 11 km route could still exist if reaching it requires changing three links at once. That route lies outside the set you checked.",
+      ],
+      question: "Does 2-opt guarantee the shortest route?",
+      answer: [
+        "No. When 2-opt stops, it has ruled out every improvement you can make with one two-edge swap. Other ways to order the stops remain untested.",
+        "Try drawing two different starting routes through the same points above. If they finish at different lengths, the longer one is a counterexample. Even a tie wouldn’t prove either route is the shortest.",
+      ],
+    },
+    vi: {
+      explanation: [
+        "“Cục bộ” ở đây nói về phạm vi tìm kiếm. Với 2-opt, bạn chỉ xét những lộ trình có thể tạo ra bằng cách cắt và nối lại hai cạnh trong một bước.",
+        "Giả sử đường hiện tại dài 12 km và bạn đã thử mọi cặp cạnh mà vẫn không rút ngắn được. Vẫn có thể có đường dài 11 km nếu phải đổi cùng lúc ba cạnh mới tới được phương án đó.",
+      ],
+      question: "2-opt có đảm bảo tìm được đường ngắn nhất không?",
+      answer: [
+        "Không. Khi 2-opt dừng, ta chỉ biết rằng đổi một cặp cạnh bất kỳ cũng không giúp đường ngắn hơn. Vẫn còn những thứ tự ghé thăm khác mà thuật toán chưa xét.",
+        "Bạn thử vẽ hai đường ban đầu khác nhau qua cùng các điểm ở phần trên rồi chạy 2-opt. Nếu kết quả khác nhau, đường dài hơn chính là một phản ví dụ. Nếu bằng nhau, ta vẫn chưa thể kết luận đó là đường ngắn nhất.",
+      ],
+    },
+  },
 ];
 // Illustrative scenarios from AnhKhoaaaa/FieldMate, contracts/plan-options.example.json.
 export const plans = [

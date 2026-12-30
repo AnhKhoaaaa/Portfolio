@@ -99,9 +99,6 @@
   font-size: clamp(18px, min(3vw, 4svh), 54px);
   letter-spacing: -0.03em;
 }
-.arrival .researchHead[hidden] {
-  display: none;
-}
 .arrival .researchHead {
   margin: 2svh 0 4svh;
 }

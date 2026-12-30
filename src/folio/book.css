@@ -530,6 +530,13 @@ article small {
 }
 .sideTitle h2 {
   color: var(--peach);
+  font-size: clamp(40px, 5.4vw, 112px);
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  .sideTitle h2 {
+    font-size: 10vw;
+  }
 }
 .reader {
   color: var(--ink);
@@ -560,6 +567,7 @@ article small {
 }
 .pages button[lang] {
   text-align: left;
+  text-wrap: balance;
   display: block;
   font: clamp(19px, 1.6vw, 34px)/1.5 Flight;
   letter-spacing: -0.018em;
@@ -568,6 +576,56 @@ article small {
 }
 .pages button[lang][aria-pressed="true"] {
   background: var(--peach);
+}
+.reader .actions {
+  margin-block: 0.7em;
+  gap: 8px;
+}
+.reader .actions button {
+  min-height: 44px;
+}
+.guideText {
+  line-height: 1.5;
+}
+.guideText > b {
+  display: block;
+  text-wrap: balance;
+}
+.guideText p {
+  font-size: clamp(16px, 1.17vw, 21px);
+  line-height: 1.55;
+  max-width: 56ch;
+  margin: 0;
+}
+.guideText p + p {
+  margin-top: 0.8em;
+}
+.aiByline {
+  position: relative;
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 1.25em 0 0.65em;
+  color: var(--rust);
+  font: 14px/1.4 Mono;
+}
+.readingWait {
+  font: 16px Fira;
+  color: var(--ink);
+  position: absolute;
+  inset: calc(100% + 0.6em) 0 auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  main:not(.still) .aiByline:has(.readingWait) svg {
+    animation: readPulse 350ms ease-in-out infinite alternate;
+  }
+}
+@keyframes readPulse {
+  to {
+    opacity: 0.45;
+    transform: translateY(-2px);
+  }
 }
 .contact {
   text-align: center;

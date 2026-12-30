@@ -1,0 +1,451 @@
+.cvBar .pause {
+  font-size: 13px;
+  font-family: Fira;
+}
+.cvPage small,
+.cvPage summary span:first-child,
+.cvToolbar {
+  font: 14px/1.4 Mono;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#cv,
+.cvIndex {
+  padding: 5vw var(--pad);
+  display: grid;
+  gap: 5vw;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+}
+#cv {
+  min-height: calc(93svh - var(--head));
+  overflow: clip;
+  background: linear-gradient(118deg, #fffdf1 34%, #ffecd0);
+}
+.cvIntro small {
+  color: var(--rust);
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.cvIntro i {
+  width: 2.5em;
+  height: 1px;
+  background: currentColor;
+}
+.cvPage h1 {
+  font-size: clamp(70px, 9.2vw, 190px);
+  line-height: 1.06;
+  margin: 0.25em 0;
+  letter-spacing: -0.075em;
+}
+.cvPage h1 span {
+  font-size: 0.49em;
+  line-height: 1.2;
+  margin: 0 0 0.1em 0.07em;
+}
+.cvIntro p {
+  max-width: 44ch;
+}
+.cvActions {
+  display: flex;
+  gap: 27px;
+  margin-top: 2em;
+  align-items: center;
+}
+.cvActions button.solid {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 24px;
+  gap: 16px;
+}
+.cvActions button:hover {
+  background: var(--rust);
+  text-decoration: none;
+}
+.cvActions a,
+.cvRows button,
+.cvRows a,
+.cvContact a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.27em;
+}
+.postButton {
+  width: 100%;
+  display: block;
+  position: relative;
+  color: var(--ink);
+  cursor: zoom-in;
+  max-width: min(42vw, 75svh);
+  margin: auto;
+}
+.postButton:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+.post {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.03;
+  container-type: inline-size;
+}
+.stationery {
+  display: block;
+  position: absolute;
+  left: 4%;
+  width: 92%;
+  bottom: 6%;
+  aspect-ratio: 520/306;
+  transform: rotate(6deg);
+  isolation: isolate;
+  filter: drop-shadow(7px 15px 11px #6738172e);
+}
+.backFold {
+  position: absolute;
+  inset: -52% 0 0;
+  background: linear-gradient(150deg, #ce8441, #843e11);
+  clip-path: polygon(0 34%, 49% 0, 51% 0, 100% 34%, 100% 100%, 0 100%);
+}
+.stationery img {
+  display: block;
+  width: 76%;
+  height: auto;
+  position: absolute;
+  bottom: 7%;
+  left: 10%;
+  transform: rotate(-12deg);
+  box-shadow: 1px 2px 6px #45270040;
+  clip-path: polygon(-3% -3%, 103% -3%, 103% 98%, 55% 98%, 0 80%);
+}
+.pocket {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.airStamp {
+  padding: 1cqw;
+  display: grid;
+  gap: 0.35cqw;
+  position: absolute;
+  right: 4%;
+  top: 16%;
+  background: #fff3ce;
+  transform: rotate(6deg);
+  color: #124943;
+  font: 1.65cqw Mono;
+  letter-spacing: 0.08em;
+  width: 17%;
+  outline: 0.6cqw dotted #fff3ce;
+}
+.airStamp canvas {
+  width: 100%;
+}
+.postmark {
+  position: absolute;
+  right: 12%;
+  top: 29%;
+  width: 25%;
+  transform: rotate(-23deg);
+  opacity: 0.87;
+  color: #3b2013;
+  mix-blend-mode: multiply;
+}
+.postName {
+  position: absolute;
+  bottom: 14%;
+  left: 35%;
+  font: 7cqw/1 Flight;
+  letter-spacing: -0.06em;
+  transform: rotate(-10deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cvPage:not(.still) .stationery img {
+    transition: transform 0.6s cubic-bezier(0.21, 0.79, 0.21, 1);
+    animation: deliver 0.9s cubic-bezier(0.18, 0.76, 0.22, 1) backwards;
+  }
+  .cvPage:not(.still) .postButton:is(:hover, :focus-visible) img {
+    transform: translateY(-6%) rotate(-8deg);
+  }
+  .cvPage:not(.still) .stationery {
+    animation: sway 7s ease-in-out infinite alternate;
+  }
+  .cvPage:not(.still) .cvRows,
+  .cvPage:not(.still) .cvViewer[open] {
+    animation: readIn 0.32s ease-out;
+  }
+}
+@keyframes deliver {
+  from {
+    transform: translateY(21%) rotate(-4deg);
+  }
+}
+@keyframes sway {
+  to {
+    transform: translateY(-1.7%) rotate(4deg);
+  }
+}
+@keyframes readIn {
+  from {
+    opacity: 0.3;
+    transform: translateY(9px);
+  }
+}
+.cvIndex {
+  align-items: start;
+  grid-template-columns: 0.6fr 1fr;
+  padding-block: 7vw;
+  border-top: 1px solid var(--rule);
+}
+.cvIndex > div:first-child {
+  position: sticky;
+  top: calc(var(--head) + 3vw);
+}
+.cvIndex h2 {
+  margin-top: 0.16em;
+}
+.cvPage details {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+.cvPage details:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.cvPage summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  font: clamp(27px, 3.1vw, 60px)/1.3 Flight;
+  padding: 0.52em 0;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  color: var(--ink);
+}
+.cvPage summary::-webkit-details-marker {
+  display: none;
+}
+.cvPage summary span {
+  color: var(--rust);
+}
+.cvPage summary span:last-child {
+  margin-left: auto;
+  font: 28px Fira;
+}
+.cvPage details[open] summary span:last-child {
+  transform: rotate(45deg);
+}
+.cvRows {
+  padding: 0 0 1.5em calc(2vw + 2ch);
+}
+.cvRows article {
+  margin: 0.6em 0 1.1em;
+}
+.cvRows h3 {
+  font: 600 clamp(18px, 1.45vw, 26px)/1.4 Fira;
+  letter-spacing: 0;
+}
+.cvRows p {
+  margin-top: 0.25em;
+  max-width: 60ch;
+}
+.cvRows button {
+  color: var(--rust);
+  font-size: 16px;
+}
+.cvContact {
+  padding: 6vw var(--pad) 2vw;
+  background: #4d2809;
+  color: var(--bg);
+}
+.cvContact h2 {
+  color: var(--peach);
+  max-width: 14em;
+  margin: 0.3em 0;
+}
+.cvContact div,
+.cvContact footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.2vw;
+  margin-top: 3vw;
+}
+.cvContact div a {
+  font: clamp(19px, 2.65vw, 52px)/1.45 Flight;
+  letter-spacing: -0.02em;
+}
+.cvContact button {
+  font: 14px Mono;
+  border: 1px solid #ffce9988;
+  padding-inline: 12px;
+}
+.cvContact :is(a, button):hover {
+  color: var(--peach);
+}
+.cvContact footer {
+  margin-top: 5vw;
+  border-top: 1px solid #ffce9966;
+  padding-block: 16px;
+}
+.cvContact footer a:last-child {
+  margin-left: auto;
+}
+html:has(.cvViewer[open]) {
+  overflow: hidden;
+}
+dialog.cvViewer {
+  padding: 0;
+  width: min(94vw, 950px);
+  max-width: 100vw;
+  height: 94dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  border: none;
+  color: var(--ink);
+  background: var(--bg);
+}
+.cvViewer::backdrop {
+  background: #2e160ccd;
+}
+.cvToolbar {
+  display: flex;
+  padding: 6px 10px;
+  gap: 6px;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+.cvToolbar :is(button, a) {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 6px;
+}
+.cvToolbar button:disabled {
+  opacity: 0.45;
+}
+.cvToolbar a {
+  margin-left: auto;
+  color: var(--rust);
+}
+.cvViewport {
+  height: calc(100% - 57px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+.cvViewport > div {
+  position: relative;
+}
+.cvViewport[data-zoom="true"] img {
+  cursor: grab;
+  user-select: none;
+}
+.cvViewport[data-zoom="true"] img:active {
+  cursor: grabbing;
+}
+.cvMark {
+  position: absolute;
+  inset-inline: 5% 5%;
+  height: 2.1%;
+  background: #ffce998c;
+  mix-blend-mode: multiply;
+  border-left: 4px solid var(--rust);
+  pointer-events: none;
+}
+.cvPage:not(.still) .cvMark {
+  transform-origin: left;
+  animation: cvUnderline 0.46s ease-out;
+}
+@keyframes cvUnderline {
+  from {
+    transform: scaleX(0);
+  }
+}
+.cvViewport img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cvViewport a {
+  position: absolute;
+  min-height: 0;
+  background: #e28f3024;
+  outline: 1px solid #be6b2b80;
+}
+.cvViewport a:hover,
+.cvViewport a:focus-visible {
+  outline: 2px solid var(--rust);
+  background: #ffa64055;
+}
+@media (max-width: 970px) {
+  .cvBar nav {
+    gap: 1.6vw;
+  }
+  .cvIntro small {
+    font-size: 12px;
+  }
+  .cvBar .prefs {
+    gap: 6px;
+  }
+}
+@media (max-width: 760px) {
+  #cv,
+  .cvIndex {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 44px;
+  }
+  .cvIndex > div:first-child {
+    position: static;
+  }
+  .cvPage h1 {
+    white-space: normal;
+    font-size: min(19vw, 112px);
+    margin-block: 16px;
+  }
+
+  .cvIntro small {
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  .cvIntro p {
+    margin-top: 12px;
+  }
+  .cvActions {
+    margin-top: 22px;
+  }
+  .postButton {
+    max-width: min(86vw, 430px);
+  }
+  .cvIndex h2,
+  .cvContact h2 {
+    font-size: clamp(44px, 10vw, 72px);
+  }
+  .cvPage summary {
+    gap: 16px;
+  }
+  .cvRows {
+    padding-left: 0;
+  }
+  .cvContact {
+    padding-block: 44px 16px;
+  }
+  .cvContact div,
+  .cvContact footer {
+    margin-top: 28px;
+    gap: 12px;
+    font-size: 15px;
+  }
+  dialog.cvViewer {
+    width: 100vw;
+    height: 100dvh;
+  }
+  .cvToolbar {
+    padding-inline: 4px;
+    gap: 2px;
+    font-size: 12px;
+  }
+  .cvBar nav a[href] {
+    flex: auto;
+  }
+}
